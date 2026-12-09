@@ -444,7 +444,6 @@ html, body { overflow-x: clip; }
 .footer-links a { font-size: 1rem; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 14px 30px; flex-wrap: wrap; border-top: 1px solid #2b251e; margin-top: 54px; padding: 26px 0 30px; }
 .footer-bottom .copy { margin: 0; }
-.footer-mark { font-family: var(--serif); font-size: clamp(4rem, 12.5vw, 12.5rem); line-height: .92; text-align: center; letter-spacing: .05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px #3d362d; transform: translateY(16%); user-select: none; }
 
 /* Opening splash: the name holds the screen while the film loads */
 .splash { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: opacity .5s ease, visibility .5s; }
