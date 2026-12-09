@@ -86,7 +86,8 @@ p { margin: 0 0 18px; }
   transition: background-size .45s ease, color .3s;
 }
 .nav a:hover, .nav a.active { background-size: 100% 1px; color: var(--accent); }
-.nav .btn { color: #fffdf8; }
+.nav .btn { color: var(--ink); background: transparent; border-color: var(--ink); }
+.nav .btn:hover { background: var(--ink); color: #fffdf8; border-color: var(--ink); }
 .menu-toggle { display: none; background: none; border: 0; font: inherit; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; color: var(--ink); }
 @media (max-width: 900px) {
   .menu-toggle { display: block; }
