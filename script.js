@@ -96,8 +96,14 @@ const heroVideo = document.querySelector(".hero video");
 if (heroVideo) {
   if (reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
   else {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    try { heroVideo.volume = 0; } catch (e) {}
+    heroVideo.setAttribute("muted", "");
+    heroVideo.playsInline = true;
     const tryPlay = () => { const p = heroVideo.play(); if (p) p.catch(() => {}); };
     tryPlay();
+    heroVideo.addEventListener("loadedmetadata", tryPlay, { once: true });
     heroVideo.addEventListener("canplay", tryPlay, { once: true });
     const unlock = () => { tryPlay(); window.removeEventListener("pointerdown", unlock); window.removeEventListener("touchstart", unlock); };
     window.addEventListener("pointerdown", unlock);
