@@ -429,3 +429,12 @@ body.splash-done #splash { opacity: 0; visibility: hidden; pointer-events: none;
 .pillar p { color: var(--muted); font-size: .96rem; margin: 0; }
 @media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 540px) { .pillars { grid-template-columns: 1fr; } }
+
+/* Offerings (services) blocks */
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 54px; margin-top: 50px; text-align: left; }
+.service { border-top: 1px solid var(--accent); padding-top: 22px; }
+.service h3 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 10px; }
+.service h3 em { color: var(--accent); }
+.service p { color: var(--muted); margin: 0 0 14px; }
+.service a { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+@media (max-width: 700px) { .services { grid-template-columns: 1fr; } }
