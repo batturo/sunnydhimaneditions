@@ -15,7 +15,7 @@
   --accent-light: #c9ab72;
   --serif: "Cormorant Garamond", "Times New Roman", serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
-  --max: 1180px;
+  --max: 1260px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -33,7 +33,7 @@ a { color: inherit; }
 body::after {
   content: ""; position: fixed; inset: -50%; z-index: 999; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: .09; mix-blend-mode: multiply;
+  opacity: .16; mix-blend-mode: multiply;
   animation: grain 9s steps(6) infinite;
 }
 @keyframes grain {
