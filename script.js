@@ -190,25 +190,28 @@ if (form) {
   });
 }
 
-// Pinned two-column photo scroll (homepage, under the film)
-const pinSec = document.getElementById("pinScroll");
-if (pinSec) {
-  const colA = document.getElementById("pinColA");
-  const colB = document.getElementById("pinColB");
-  let pinTicking = false;
-  const pinUpdate = () => {
-    pinTicking = false;
-    const total = pinSec.offsetHeight - window.innerHeight;
-    const p = Math.min(1, Math.max(0, -pinSec.getBoundingClientRect().top / total));
+// Pinned two-column photo streams (homepage + portfolio)
+const pinSecs = document.querySelectorAll(".pin-scroll");
+if (pinSecs.length) {
+  let pinTick = false;
+  const pinUpdateAll = () => {
+    pinTick = false;
     const vh = window.innerHeight;
-    const travelA = Math.max(0, colA.scrollHeight - vh);
-    const travelB = Math.max(0, colB.scrollHeight - vh);
-    colA.style.transform = "translateY(" + (-p * travelA) + "px)";
-    colB.style.transform = "translateY(" + (-p * travelB) + "px)";
+    pinSecs.forEach((sec) => {
+      const colA = sec.querySelector(".pin-col.a");
+      const colB = sec.querySelector(".pin-col.b");
+      if (!colA || !colB) return;
+      const total = sec.offsetHeight - vh;
+      const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total));
+      const travelA = Math.max(0, colA.scrollHeight - vh);
+      const travelB = Math.max(0, colB.scrollHeight - vh);
+      colA.style.transform = "translateY(" + (-p * travelA) + "px)";
+      colB.style.transform = "translateY(" + (-p * travelB) + "px)";
+    });
   };
-  window.addEventListener("scroll", () => { if (!pinTicking) { pinTicking = true; requestAnimationFrame(pinUpdate); } }, { passive: true });
-  window.addEventListener("resize", pinUpdate);
-  pinUpdate();
+  window.addEventListener("scroll", () => { if (!pinTick) { pinTick = true; requestAnimationFrame(pinUpdateAll); } }, { passive: true });
+  window.addEventListener("resize", pinUpdateAll);
+  pinUpdateAll();
 }
 
 // Selected-work parallax drift (homepage)

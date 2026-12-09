@@ -185,9 +185,9 @@ body.hero-in .hero .eyebrow, body.hero-in .hero h1, body.hero-in .hero p, body.h
 .tabs { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; margin: 10px 0 20px; }
 .tabs a { font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding-bottom: 5px; border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
 .tabs a:hover { color: var(--ink); border-bottom-color: var(--accent); }
-.gallery-block { padding: 70px 0 10px; }
+.gallery-block { padding: 46px 0 0; }
 .gallery-block h2 { text-align: center; }
-.gallery-story { text-align: center; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.3rem; max-width: 580px; margin: -8px auto 42px; }
+.gallery-story { text-align: center; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.3rem; max-width: 580px; margin: -8px auto 26px; }
 .mosaic { columns: 2; column-gap: 16px; }
 .mosaic img { width: 100%; margin-bottom: 16px; break-inside: avoid; cursor: zoom-in; display: block; transition: opacity .5s ease; }
 .mosaic img:hover { opacity: .88; }
@@ -377,3 +377,14 @@ details p { color: var(--muted); margin: 12px 0 4px; max-width: 640px; }
 .stat.in::before { transform: scaleX(1); }
 .stat b { font-size: clamp(3.1rem, 6.4vw, 4.8rem); }
 .stat span { display: block; margin-top: 12px; }
+
+/* Portfolio galleries: full-bleed two-up grid, photos slide in from left and right */
+html, body { overflow-x: clip; }
+.mosaic { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mosaic figure { margin: 0; overflow: hidden; height: 56vh; }
+.mosaic figure img { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0; }
+.mosaic figure.reveal { transition: opacity .85s cubic-bezier(.19,1,.22,1), transform .85s cubic-bezier(.19,1,.22,1); }
+.mosaic figure:nth-child(odd).reveal { transform: translateX(-56px); }
+.mosaic figure:nth-child(even).reveal { transform: translateX(56px); }
+.mosaic figure.reveal.in { transform: none; }
+@media (max-width: 700px) { .mosaic figure { height: 38vh; } }
