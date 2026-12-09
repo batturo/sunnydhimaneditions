@@ -1,7 +1,7 @@
 // Paste your Formspree form URL here (for example "https://formspree.io/f/abcdwxyz").
 // Until it is set, the enquiry form opens the visitor's email app instead.
 const FORM_ENDPOINT = "";
-const EMAIL = "info@lunaticstudio.ca";
+const EMAIL = "info@sunnydhimaneditions.com";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
