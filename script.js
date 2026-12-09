@@ -100,6 +100,11 @@ if (heroVideo) {
     const tryPlay = () => { const p = heroVideo.play(); if (p) p.catch(() => {}); };
     tryPlay();
     heroVideo.addEventListener("loadedmetadata", tryPlay, { once: true });
+    const heroMotion = document.querySelector(".hero-motion");
+    if (heroMotion) heroVideo.addEventListener("playing", () => {
+      heroMotion.classList.add("gone");
+      setTimeout(() => heroMotion.remove(), 1000);
+    }, { once: true });
     heroVideo.addEventListener("canplay", tryPlay, { once: true });
     const unlock = () => { tryPlay(); window.removeEventListener("pointerdown", unlock); window.removeEventListener("touchstart", unlock); };
     window.addEventListener("pointerdown", unlock);

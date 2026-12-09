@@ -26,8 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
   <link rel="preload" as="video" href="images/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="images/hero-motion.webp">
   <link rel="preload" as="video" href="images/hero.mp4" type="video/mp4" media="(min-width: 768px)">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,6 +98,7 @@
     <section class="hero">
       <video class="hero-media" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="images/hero-poster.jpg" src="images/hero-mobile.mp4" aria-hidden="true"></video>
       <script>if (window.innerWidth >= 768 && !(navigator.connection && navigator.connection.saveData)) { document.querySelector(".hero-media").src = "images/hero.mp4"; }</script>
+      <img class="hero-motion" src="images/hero-motion.webp" alt="" aria-hidden="true">
       <div class="wrap">
         <p class="eyebrow">Toronto wedding photographer — available worldwide</p>
         <h1>The day will pass. The <em>feeling</em> won't.</h1>
@@ -244,6 +246,6 @@
     <div class="footer-mark" aria-hidden="true">SUNNY DHIMAN</div>
   </footer>
   <div class="lightbox" id="lightbox"><img alt="" loading="lazy" decoding="async"></div>
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>
