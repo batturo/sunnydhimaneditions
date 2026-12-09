@@ -204,7 +204,7 @@ if (pinSec) {
     const travelA = Math.max(0, colA.scrollHeight - vh);
     const travelB = Math.max(0, colB.scrollHeight - vh);
     colA.style.transform = "translateY(" + (-p * travelA) + "px)";
-    colB.style.transform = "translateY(" + (-(vh * 0.22) - p * Math.max(0, travelB - vh * 0.22)) + "px)";
+    colB.style.transform = "translateY(" + (-p * travelB) + "px)";
   };
   window.addEventListener("scroll", () => { if (!pinTicking) { pinTicking = true; requestAnimationFrame(pinUpdate); } }, { passive: true });
   window.addEventListener("resize", pinUpdate);
