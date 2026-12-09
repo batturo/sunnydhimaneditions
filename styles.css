@@ -452,3 +452,16 @@ html, body { overflow-x: clip; }
 .splash-name { display: block; font-family: var(--serif); font-size: clamp(1.9rem, 6vw, 3.4rem); letter-spacing: .3em; text-indent: .3em; color: var(--ink); }
 .splash-sub { display: block; margin-top: 12px; font-family: var(--sans); font-size: .72rem; letter-spacing: .62em; text-indent: .62em; color: var(--accent); animation: splashRise .8s .3s cubic-bezier(.19,1,.22,1) both; }
 @keyframes splashRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Pricing tiers */
+.tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tier { background: var(--card); border: 1px solid var(--line); padding: 40px 36px 34px; position: relative; }
+.tier.featured { border-color: var(--accent); }
+.tier .tag { position: absolute; top: -11px; left: 36px; background: var(--accent); color: #fffdf8; font-family: var(--sans); font-size: .6rem; letter-spacing: .28em; text-transform: uppercase; padding: 6px 12px 5px; }
+.t-name { font-family: var(--serif); font-size: 1.8rem; color: var(--ink); margin: 0; }
+.t-name em { color: var(--accent); }
+.t-price { font-family: var(--serif); font-size: 2.7rem; line-height: 1.1; color: var(--ink); margin: 8px 0 4px; }
+.t-sub { color: var(--muted); font-size: .93rem; margin: 0 0 20px; }
+.tier .actions { margin-top: 24px; }
+.fineprint { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 34px; }
+@media (max-width: 760px) { .tiers { grid-template-columns: 1fr; } }
