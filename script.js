@@ -29,6 +29,19 @@ document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .r
 });
 
 // Hero entrance
+// Splash: hold on the name until the hero film can play (2.5s at the very most)
+const splashEl = document.getElementById("splash");
+if (splashEl) {
+  let splashDone = false;
+  const endSplash = () => { if (!splashDone) { splashDone = true; splashEl.classList.add("done"); setTimeout(() => splashEl.remove(), 1000); } };
+  const hv = document.querySelector(".hero video");
+  if (hv) {
+    if (hv.readyState >= 3) endSplash();
+    else { hv.addEventListener("canplay", endSplash, { once: true }); hv.addEventListener("error", endSplash, { once: true }); }
+  }
+  setTimeout(endSplash, 2500);
+}
+
 const heroIn = () => document.body.classList.add("hero-in");
 if (document.readyState !== "loading") heroIn();
 else document.addEventListener("DOMContentLoaded", heroIn);
