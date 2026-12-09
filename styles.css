@@ -307,3 +307,5 @@ details p { color: var(--muted); margin: 12px 0 4px; max-width: 640px; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+.service img { width: 100%; height: 230px; object-fit: cover; display: block; margin-bottom: 18px; }
