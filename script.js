@@ -16,7 +16,7 @@ function watchReveal(el, delay) {
   if (delay) el.style.transitionDelay = delay + "ms";
   if (io) io.observe(el); else el.classList.add("in");
 }
-document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap, .offer-row").forEach((el) => watchReveal(el));
+document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap, .offer-row, .site-footer .wrap").forEach((el) => watchReveal(el));
 
 // Staggered children: photo grids, cards, stats, badges, lists
 document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks, .wall, .bleed-grid").forEach((group) => {
