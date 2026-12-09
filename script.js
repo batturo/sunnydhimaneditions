@@ -42,7 +42,7 @@ document.body.appendChild(progress);
 
 // Parallax on hero and CTA images (desktop pointers only, respects reduced motion)
 const pEls = (reduceMotion || !window.matchMedia("(pointer: fine)").matches) ? [] :
-  Array.from(document.querySelectorAll(".hero img, .cta-band img"));
+  Array.from(document.querySelectorAll(".hero video, .cta-band img"));
 let ticking = false;
 function onScroll() {
   const y = window.scrollY;
@@ -77,6 +77,10 @@ const statIO = ("IntersectionObserver" in window && !reduceMotion) ? new Interse
   });
 }, { threshold: 0.4 }) : null;
 document.querySelectorAll(".stat b").forEach((el) => { if (statIO) statIO.observe(el); });
+
+// Hero film: respect reduced-motion visitors
+const heroVideo = document.querySelector(".hero video");
+if (heroVideo && reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
 
 // Marquee band after the hero (homepage)
 const hero = document.querySelector(".hero");
