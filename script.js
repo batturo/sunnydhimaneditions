@@ -78,9 +78,16 @@ const statIO = ("IntersectionObserver" in window && !reduceMotion) ? new Interse
 }, { threshold: 0.4 }) : null;
 document.querySelectorAll(".stat b").forEach((el) => { if (statIO) statIO.observe(el); });
 
-// Hero film: respect reduced-motion visitors
+// Hero film: phones get the light cut (0.6 MB), desktops the full one
 const heroVideo = document.querySelector(".hero video");
-if (heroVideo && reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
+if (heroVideo) {
+  const smallScreen = window.matchMedia("(max-width: 767px)").matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  heroVideo.src = (smallScreen || saveData) ? heroVideo.dataset.srcMobile : heroVideo.dataset.srcDesktop;
+  heroVideo.load();
+  if (reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
+  else { const p = heroVideo.play(); if (p) p.catch(() => {}); }
+}
 
 // Marquee band after the hero (homepage)
 const hero = document.querySelector(".hero");
