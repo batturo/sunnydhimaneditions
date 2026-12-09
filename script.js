@@ -89,24 +89,21 @@ if (heroVideo) {
   else { const p = heroVideo.play(); if (p) p.catch(() => {}); }
 }
 
-// Splash: once per session, tap to skip, never for reduced motion
-const splash = document.getElementById("splash");
-if (splash) {
-  if (reduceMotion || sessionStorage.getItem("sde-splash")) splash.remove();
-  else {
-    const dismiss = () => { document.body.classList.add("splash-done"); sessionStorage.setItem("sde-splash", "1"); setTimeout(() => splash.remove(), 1000); };
-    setTimeout(dismiss, 1600);
-    splash.addEventListener("click", dismiss);
-  }
-}
-
-// Wordmarks frame the gallery wall while it is on screen
-const wall = document.querySelector(".wall");
-if (wall && "IntersectionObserver" in window) {
-  const marks = document.querySelectorAll(".wordmark");
-  new IntersectionObserver((entries) => {
-    entries.forEach((e) => marks.forEach((m) => m.classList.toggle("show", e.isIntersecting)));
-  }, { threshold: 0.05 }).observe(wall);
+// Gentle parallax on wide photos — the image drifts inside its frame as you scroll
+const pxEls = document.querySelectorAll(".page-photo");
+if (pxEls.length && !reduceMotion) {
+  let ticking = false;
+  const drift = () => {
+    pxEls.forEach((img) => {
+      const r = img.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -0.5..0.5
+      img.style.objectPosition = "50% " + (50 - p * 22) + "%";
+    });
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  drift();
 }
 
 // Marquee band after the hero (homepage)
