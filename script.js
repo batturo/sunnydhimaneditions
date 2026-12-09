@@ -37,9 +37,9 @@ if (splashEl) {
   const hv = document.querySelector(".hero video");
   if (hv) {
     if (hv.readyState >= 3) endSplash();
-    else { hv.addEventListener("canplay", endSplash, { once: true }); hv.addEventListener("error", endSplash, { once: true }); }
+    else { hv.addEventListener("canplay", endSplash, { once: true }); hv.addEventListener("playing", endSplash, { once: true }); hv.addEventListener("error", endSplash, { once: true }); }
   }
-  setTimeout(endSplash, 2500);
+  setTimeout(endSplash, 1400);
 }
 
 const heroIn = () => document.body.classList.add("hero-in");
@@ -95,7 +95,14 @@ document.querySelectorAll(".stat b").forEach((el) => { if (statIO) statIO.observ
 const heroVideo = document.querySelector(".hero video");
 if (heroVideo) {
   if (reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
-  else { const p = heroVideo.play(); if (p) p.catch(() => {}); }
+  else {
+    const tryPlay = () => { const p = heroVideo.play(); if (p) p.catch(() => {}); };
+    tryPlay();
+    heroVideo.addEventListener("canplay", tryPlay, { once: true });
+    const unlock = () => { tryPlay(); window.removeEventListener("pointerdown", unlock); window.removeEventListener("touchstart", unlock); };
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("touchstart", unlock);
+  }
 }
 
 // Gentle parallax on wide photos — the image drifts inside its frame as you scroll
