@@ -367,3 +367,55 @@ body.hero-in .hero p, body.hero-in .hero .actions { opacity: 1; transform: none;
 
 /* Gentle image rendering polish */
 img { -webkit-user-drag: none; }
+
+/* ——— Research pass: Villa / KT Merry / Finck / Peterson (2026-12-08) ——— */
+
+/* KT Merry: charcoal splash with the giant wordmark */
+#splash {
+  position: fixed; inset: 0; z-index: 2000; background: #0b0908;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .9s ease, visibility .9s;
+}
+#splash .splash-inner { text-align: center; animation: splashRise 1.2s cubic-bezier(.19,1,.22,1) both; }
+.splash-name { display: block; font-family: var(--serif); font-size: clamp(2.6rem, 9vw, 6.2rem); letter-spacing: .1em; color: var(--ink); line-height: 1; }
+.splash-sub { display: block; margin-top: 14px; font-size: .8rem; letter-spacing: .55em; color: var(--accent); text-transform: uppercase; }
+@keyframes splashRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+body.splash-done #splash { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Finck: the name holds the frame while the work scrolls beneath it */
+.wordmark {
+  position: fixed; z-index: 4; pointer-events: none;
+  font-family: var(--serif); font-size: clamp(4rem, 13vw, 11rem); line-height: .9;
+  letter-spacing: .04em; color: rgba(237,228,211,.13);
+  opacity: 0; transition: opacity .8s ease;
+}
+.wordmark.show { opacity: 1; }
+.wordmark-tl { top: 92px; left: 14px; }
+.wordmark-br { bottom: 8px; right: 14px; }
+@media (max-width: 700px) { .wordmark { font-size: 19vw; } .wordmark-tl { top: 84px; } }
+
+/* Editorial gallery wall */
+.wall { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; gap: 14px; }
+.wall img { width: 100%; height: 100%; object-fit: cover; }
+.wall img:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.wall img:nth-child(4) { grid-column: span 2; }
+.wall img:nth-child(6) { grid-row: span 2; }
+.wall img:nth-child(9) { grid-column: span 2; }
+@media (max-width: 700px) {
+  .wall { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+  .wall img:nth-child(4), .wall img:nth-child(9) { grid-column: span 1; }
+  .wall img:nth-child(1) { grid-column: span 2; }
+}
+
+/* Peterson: the manifesto */
+.manifesto-line { font-family: var(--serif); font-size: clamp(1.9rem, 4.4vw, 3.1rem); line-height: 1.28; margin: 0 0 .25em; }
+.manifesto-line em, .hero h1 em, section h2 em { font-style: italic; color: var(--accent-light); }
+.manifesto-note { color: var(--muted); max-width: 540px; margin: 30px auto 0; }
+
+/* Gallery story lines */
+.gallery-story { text-align: center; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.3rem; max-width: 580px; margin: -16px auto 42px; }
+
+/* Finck: three giant words close every page */
+.footer-giant { display: flex; flex-wrap: wrap; gap: 18px clamp(24px, 6vw, 84px); padding-bottom: 46px; margin-bottom: 46px; border-bottom: 1px solid #2b251e; }
+.footer-giant a { font-family: var(--serif); font-size: clamp(2.1rem, 6vw, 4.3rem); line-height: 1; color: var(--ink); }
+.footer-giant a:hover { color: var(--accent-light); }

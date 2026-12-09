@@ -19,7 +19,7 @@ function watchReveal(el, delay) {
 document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap").forEach((el) => watchReveal(el));
 
 // Staggered children: photo grids, cards, stats, badges, lists
-document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks").forEach((group) => {
+document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks, .wall").forEach((group) => {
   const fadeOnly = group.classList.contains("mosaic");
   Array.from(group.children).forEach((child, i) => {
     if (fadeOnly) child.classList.add("fade-only");
@@ -87,6 +87,26 @@ if (heroVideo) {
   heroVideo.load();
   if (reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
   else { const p = heroVideo.play(); if (p) p.catch(() => {}); }
+}
+
+// Splash: once per session, tap to skip, never for reduced motion
+const splash = document.getElementById("splash");
+if (splash) {
+  if (reduceMotion || sessionStorage.getItem("sde-splash")) splash.remove();
+  else {
+    const dismiss = () => { document.body.classList.add("splash-done"); sessionStorage.setItem("sde-splash", "1"); setTimeout(() => splash.remove(), 1000); };
+    setTimeout(dismiss, 1600);
+    splash.addEventListener("click", dismiss);
+  }
+}
+
+// Wordmarks frame the gallery wall while it is on screen
+const wall = document.querySelector(".wall");
+if (wall && "IntersectionObserver" in window) {
+  const marks = document.querySelectorAll(".wordmark");
+  new IntersectionObserver((entries) => {
+    entries.forEach((e) => marks.forEach((m) => m.classList.toggle("show", e.isIntersecting)));
+  }, { threshold: 0.05 }).observe(wall);
 }
 
 // Marquee band after the hero (homepage)

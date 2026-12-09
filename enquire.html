@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -49,12 +49,14 @@
           <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div><label for="f-date">Wedding date</label><input id="f-date" name="wedding_date" type="date"></div>
           <div class="full"><label for="f-venue">Location / venue</label><input id="f-venue" name="venue"></div>
+          <div><label for="f-planner">Planner's name (if you have one)</label><input id="f-planner" name="planner"></div>
           <div><label for="f-guests">Guest count</label>
             <select id="f-guests" name="guests"><option value="">Select</option><option>Under 100</option><option>100 to 200</option><option>200 to 350</option><option>350+</option></select></div>
           <div><label for="f-budget">Photography budget</label>
             <select id="f-budget" name="budget"><option value="">Select</option><option>$10,000 to $15,000</option><option>$15,000 to $25,000</option><option>$25,000+</option></select></div>
           <div class="full"><label for="f-source">How did you hear about us?</label>
             <select id="f-source" name="source"><option value="">Select</option><option>Instagram</option><option>Google</option><option>Planner or venue</option><option>A friend or past couple</option><option>Other</option></select></div>
+          <div class="full"><label for="f-why">Why would you like Sunny to photograph your wedding?</label><textarea id="f-why" name="why_sunny"></textarea></div>
           <div class="full"><label for="f-msg">Tell me about your day</label><textarea id="f-msg" name="message"></textarea></div>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="full"><button class="btn" type="submit">Send enquiry</button>
@@ -66,6 +68,11 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+            <nav class="footer-giant" aria-label="Quick links">
+        <a href="enquire.html">Enquire</a>
+        <a href="about.html">About</a>
+        <a href="https://www.instagram.com/sunnydhimaneditions" target="_blank" rel="noopener">Instagram</a>
+      </nav>
       <div class="footer-grid">
         <div>
           <span class="brand-name">SUNNY DHIMAN</span><span class="brand-sub">EDITIONS</span>
@@ -89,6 +96,6 @@
     </div>
   </footer>
   <div class="lightbox" id="lightbox"><img alt="" loading="lazy" decoding="async"></div>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
