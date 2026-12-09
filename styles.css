@@ -45,7 +45,7 @@ body::after {
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 26px; }
 .narrow { max-width: 760px; }
 .center { text-align: center; }
-section { padding: 84px 0; }
+section { padding: 54px 0; }
 .tint { background: var(--cream); }
 
 /* Type */
@@ -245,7 +245,7 @@ details p { color: var(--muted); margin: 12px 0 4px; max-width: 640px; }
 .reasons li::before { content: counter(r, decimal-leading-zero); font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.15rem; min-width: 34px; }
 
 /* CTA band */
-.cta-band { position: relative; color: #f3ead9; text-align: center; padding: 150px 0; overflow: hidden; }
+.cta-band { position: relative; color: #f3ead9; text-align: center; padding: 84px 0; overflow: hidden; }
 .cta-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cta-band::after { content: ""; position: absolute; inset: 0; background: rgba(18, 15, 11, .55); }
 .cta-band .wrap { position: relative; z-index: 2; }
@@ -311,19 +311,21 @@ details p { color: var(--muted); margin: 12px 0 4px; max-width: 640px; }
 .service img { width: 100%; height: 230px; object-fit: cover; display: block; margin-bottom: 18px; }
 
 /* Pinned headline with two photo columns scrolling behind it */
-.pin-scroll { height: 330vh; padding: 0; position: relative; }
+.pin-scroll { height: 300vh; padding: 0; position: relative; }
 .pin-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--ink); }
 .pin-col { position: absolute; top: 0; width: 47%; will-change: transform; }
 .pin-col.a { left: 0; }
 .pin-col.b { right: 0; }
-.pin-col img { display: block; width: 100%; height: 54vh; object-fit: cover; margin-bottom: 14px; }
+.pin-col img { display: block; width: 100%; height: 56vh; object-fit: cover; margin-bottom: 10px; }
+.pin-col.b img { height: 44vh; }
 .pin-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 46% at 50% 50%, rgba(16,12,8,.58), rgba(16,12,8,0) 72%); z-index: 2; }
 .pin-title { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; pointer-events: none; }
 .pin-title .eyebrow { color: var(--accent-light); }
 .pin-title h2 { color: #fdfaf3; font-size: clamp(2.3rem, 5.6vw, 4.6rem); line-height: 1.14; font-weight: 500; text-shadow: 0 2px 34px rgba(0,0,0,.45); max-width: 15em; }
 .pin-title h2 em { color: var(--accent-light); }
 @media (max-width: 767px) {
-  .pin-scroll { height: 280vh; }
+  .pin-scroll { height: 270vh; }
   .pin-col { width: 49%; }
-  .pin-col img { height: 46vh; }
+  .pin-col img { height: 48vh; }
+  .pin-col.b img { height: 38vh; }
 }
