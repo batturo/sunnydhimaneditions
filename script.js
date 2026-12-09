@@ -5,14 +5,95 @@ const EMAIL = "info@lunaticstudio.ca";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Cinematic reveal on scroll
-const revealEls = document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  revealEls.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+// Cinematic reveal on scroll — sections rise in, grid items stagger
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = ("IntersectionObserver" in window && !reduceMotion) ? new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }) : null;
+
+function watchReveal(el, delay) {
+  el.classList.add("reveal");
+  if (delay) el.style.transitionDelay = delay + "ms";
+  if (io) io.observe(el); else el.classList.add("in");
 }
+document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap").forEach((el) => watchReveal(el));
+
+// Staggered children: photo grids, cards, stats, badges, lists
+document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks").forEach((group) => {
+  const fadeOnly = group.classList.contains("mosaic");
+  Array.from(group.children).forEach((child, i) => {
+    if (fadeOnly) child.classList.add("fade-only");
+    watchReveal(child, Math.min(i, 7) * 90);
+  });
+});
+
+// Hero entrance
+window.addEventListener("load", () => document.body.classList.add("hero-in"));
+
+// Header state + gold scroll progress
+const header = document.querySelector(".site-header");
+const progress = document.createElement("div");
+progress.id = "scroll-progress";
+document.body.appendChild(progress);
+
+// Parallax on hero and CTA images (desktop pointers only, respects reduced motion)
+const pEls = (reduceMotion || !window.matchMedia("(pointer: fine)").matches) ? [] :
+  Array.from(document.querySelectorAll(".hero img, .cta-band img"));
+let ticking = false;
+function onScroll() {
+  const y = window.scrollY;
+  if (header) header.classList.toggle("scrolled", y > 40);
+  const h = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+  pEls.forEach((img) => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const shift = (r.top + r.height / 2 - innerHeight / 2) * -0.08;
+    img.style.transform = "translateY(" + shift.toFixed(1) + "px) scale(1.12)";
+  });
+  ticking = false;
+}
+window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+// Stats count-up
+const statIO = ("IntersectionObserver" in window && !reduceMotion) ? new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    statIO.unobserve(e.target);
+    const el = e.target, m = el.textContent.trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[1]), suffix = m[2], decimals = (m[1].split(".")[1] || "").length;
+    const t0 = performance.now(), dur = 1500;
+    (function tick(t) {
+      const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * ease).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}, { threshold: 0.4 }) : null;
+document.querySelectorAll(".stat b").forEach((el) => { if (statIO) statIO.observe(el); });
+
+// Marquee band after the hero (homepage)
+const hero = document.querySelector(".hero");
+if (hero) {
+  const words = ["Toronto", "Lake Como", "Muskoka", "Amalfi Coast", "Niagara", "Destination Weddings", "Fine-Art Wedding Photography"];
+  const seq = words.map((w) => "<span>" + w + "</span><i>◆</i>").join("");
+  const band = document.createElement("div");
+  band.className = "marquee";
+  band.setAttribute("aria-hidden", "true");
+  band.innerHTML = '<div class="marquee-track">' + seq + seq + "</div>";
+  hero.insertAdjacentElement("afterend", band);
+}
+
+// Back to top
+const toTop = document.createElement("button");
+toTop.id = "to-top";
+toTop.setAttribute("aria-label", "Back to top");
+toTop.textContent = "↑";
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+document.body.appendChild(toTop);
+window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 700), { passive: true });
 
 // Mobile menu
 const toggle = document.querySelector(".menu-toggle");
