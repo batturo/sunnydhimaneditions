@@ -24,7 +24,7 @@ document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .r
   Array.from(group.children).forEach((child, i) => {
     if (fadeOnly) child.classList.add("fade-only");
     if (child.tagName === "IMG" || child.querySelector("img")) child.classList.add("img-reveal");
-    watchReveal(child, Math.min(i, 7) * 90);
+    watchReveal(child, Math.min(i, 5) * 45);
   });
 });
 
