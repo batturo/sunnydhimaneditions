@@ -31,8 +31,8 @@ body::after {
   content: "";
   position: fixed; inset: -50%;
   z-index: 999; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .09; mix-blend-mode: multiply;
   animation: grain 9s steps(6) infinite;
 }
 @keyframes grain {
@@ -349,13 +349,13 @@ body.hero-in .hero p, body.hero-in .hero .actions { opacity: 1; transform: none;
 /* ——— Pro polish pass (2026-12-08) ——— */
 
 /* Stronger, clearly visible scroll motion */
-.reveal { transform: translateY(42px); transition: opacity 1.05s cubic-bezier(.19,1,.22,1), transform 1.05s cubic-bezier(.19,1,.22,1), filter 1.05s ease; }
+.reveal { transform: translateY(42px); transition: opacity 1.05s cubic-bezier(.19,1,.22,1), transform 1.05s cubic-bezier(.19,1,.22,1); }
 .reveal.in { transform: none; }
 
-/* Photos sharpen as they arrive: soft blur + settle into focus */
-.reveal.img-reveal { filter: blur(9px); transform: translateY(30px) scale(1.025); }
-.reveal.img-reveal.in { filter: blur(0); transform: none; }
-.reveal.fade-only.img-reveal { transform: none; }
+/* Photos arrive with the same gentle rise as everything else — never blurred */
+.reveal.img-reveal { }
+.reveal.img-reveal.in { }
+.reveal.fade-only.img-reveal { }
 
 /* Gold rule under section eyebrows */
 .eyebrow::after { content: ""; display: block; width: 46px; height: 1px; background: var(--accent); margin-top: 15px; opacity: .75; }
@@ -438,3 +438,9 @@ body.splash-done #splash { opacity: 0; visibility: hidden; pointer-events: none;
 .service p { color: var(--muted); margin: 0 0 14px; }
 .service a { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
 @media (max-width: 700px) { .services { grid-template-columns: 1fr; } }
+
+/* Photos woven through the pages (Moher / Luxury Moment distribution) */
+.page-photo { width: 100%; height: clamp(260px, 52vh, 480px); object-fit: cover; display: block; }
+.photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.photo-row img { width: 100%; height: 330px; object-fit: cover; display: block; }
+@media (max-width: 700px) { .photo-row { grid-template-columns: 1fr; } .photo-row img { height: 260px; } }
