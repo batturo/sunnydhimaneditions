@@ -1,13 +1,13 @@
 :root {
-  --bg: #12100d;
-  --paper: #12100d;
-  --ivory: #1a1611;
-  --panel: #1e1913;
-  --ink: #ede4d3;
-  --muted: #a79a86;
-  --line: #2e2820;
-  --accent: #c9a45c;
-  --accent-light: #eedcae;
+  --bg: #f7f3ec;
+  --paper: #f7f3ec;
+  --ivory: #efe7d8;
+  --panel: #fffdf8;
+  --ink: #221d15;
+  --muted: #7d7261;
+  --line: #ddd2bd;
+  --accent: #b8934a;
+  --accent-light: #d9bc7a;
   --serif: "Cormorant Garamond", "Times New Roman", serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
   --max: 1180px;
@@ -32,7 +32,7 @@ body::after {
   position: fixed; inset: -50%;
   z-index: 999; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: .05;
+  opacity: .04;
   animation: grain 9s steps(6) infinite;
 }
 @keyframes grain {
@@ -80,7 +80,7 @@ section { padding: 110px 0; }
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(18, 16, 13, .92);
+  background: rgba(247, 243, 236, .9);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(183, 155, 107, .35);
 }
@@ -116,11 +116,11 @@ section { padding: 110px 0; }
   cursor: pointer;
   font-family: var(--sans);
 }
-.btn:hover { background: transparent; color: var(--accent-light); border-color: var(--accent-light); }
+.btn:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn.ghost:hover { background: var(--ink); color: #171310; border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn.light { background: var(--accent); color: #171310; border-color: var(--accent); }
-.btn.light:hover { background: transparent; color: var(--accent-light); border-color: var(--accent-light); }
+.btn.light:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
 .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
 .center .actions { justify-content: center; }
 
@@ -186,7 +186,7 @@ section { padding: 110px 0; }
 .checks { list-style: none; padding: 0; margin: 0 0 30px; }
 .checks li { padding: 12px 0; border-bottom: 1px solid var(--line); }
 
-.price-box { border: 1px solid rgba(183, 155, 107, .45); padding: 60px; background: var(--ivory); text-align: center; }
+.price-box { border: 1px solid rgba(184, 147, 74, .55); padding: 60px; background: var(--ivory); text-align: center; }
 .price { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.1; color: var(--accent-light); }
 
 /* Calendar */
@@ -246,7 +246,7 @@ details p { margin: 14px 0 0; color: var(--muted); }
 .copy { border-top: 1px solid #2b251e; margin-top: 60px; padding-top: 24px; font-size: .8rem; color: #8f857a; }
 
 @media (max-width: 960px) {
-  .nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #171310; flex-direction: column; padding: 30px; gap: 22px; border-bottom: 1px solid var(--line); }
+  .nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--panel); flex-direction: column; padding: 30px; gap: 22px; border-bottom: 1px solid var(--line); }
   .nav.open { display: flex; }
   .menu-toggle { display: block; }
   .split, .cards, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -372,7 +372,7 @@ img { -webkit-user-drag: none; }
 
 /* KT Merry: charcoal splash with the giant wordmark */
 #splash {
-  position: fixed; inset: 0; z-index: 2000; background: #0b0908;
+  position: fixed; inset: 0; z-index: 2000; background: var(--bg);
   display: flex; align-items: center; justify-content: center;
   transition: opacity .9s ease, visibility .9s;
 }
@@ -409,7 +409,8 @@ body.splash-done #splash { opacity: 0; visibility: hidden; pointer-events: none;
 
 /* Peterson: the manifesto */
 .manifesto-line { font-family: var(--serif); font-size: clamp(1.9rem, 4.4vw, 3.1rem); line-height: 1.28; margin: 0 0 .25em; }
-.manifesto-line em, .hero h1 em, section h2 em { font-style: italic; color: var(--accent-light); }
+.manifesto-line em, section h2 em { font-style: italic; color: var(--accent); }
+.hero h1 em { font-style: italic; color: #eedcae; }
 .manifesto-note { color: var(--muted); max-width: 540px; margin: 30px auto 0; }
 
 /* Gallery story lines */
@@ -417,5 +418,14 @@ body.splash-done #splash { opacity: 0; visibility: hidden; pointer-events: none;
 
 /* Finck: three giant words close every page */
 .footer-giant { display: flex; flex-wrap: wrap; gap: 18px clamp(24px, 6vw, 84px); padding-bottom: 46px; margin-bottom: 46px; border-bottom: 1px solid #2b251e; }
-.footer-giant a { font-family: var(--serif); font-size: clamp(2.1rem, 6vw, 4.3rem); line-height: 1; color: var(--ink); }
+.footer-giant a { font-family: var(--serif); font-size: clamp(2.1rem, 6vw, 4.3rem); line-height: 1; color: #f3ead9; }
 .footer-giant a:hover { color: var(--accent-light); }
+
+/* Known-for pillars (Luxury Moment structure, Sunny's words) */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 54px; text-align: left; }
+.pillar { border-top: 1px solid var(--accent); padding-top: 20px; }
+.pillar h3 { font-family: var(--serif); font-size: 1.45rem; margin: 0 0 10px; }
+.pillar h3 em { color: var(--accent); }
+.pillar p { color: var(--muted); font-size: .96rem; margin: 0; }
+@media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .pillars { grid-template-columns: 1fr; } }
