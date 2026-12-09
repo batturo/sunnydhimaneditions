@@ -8,86 +8,133 @@
   <link rel="canonical" href="https://www.sunnydhimaneditions.com/enquire.html">
   <meta property="og:title" content="Enquire | Sunny Dhiman Editions, Luxury Wedding Photography">
   <meta property="og:description" content="Enquire about your wedding date. Only four weddings a month. Sunny replies personally within 48 hours.">
-  <meta property="og:image" content="https://www.sunnydhimaneditions.com/images/DSC00253-cine.jpg">
+  <meta property="og:image" content="https://www.sunnydhimaneditions.com/images/DSC03334.jpg">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1b1815">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-name">SUNNY DHIMAN</span><span class="brand-sub">EDITIONS</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav">
-        <a href="index.html">Home</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="experience.html">Experience</a>
-        <a href="about.html">About</a>
-        <a href="journal.html">Journal</a>
-        <a href="planners.html">For Planners</a>
-        <a class="btn" href="enquire.html">Enquire</a>
-      </nav>
-    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars"></span><span class="lbl">Menu</span></button>
+    <a class="brand" href="index.html" aria-label="Sunny Dhiman Editions, home"><span class="brand-name">SUNNY DHIMAN</span><span class="brand-sub">EDITIONS</span></a>
+    <a class="head-cta" href="enquire.html">Check your date</a>
   </header>
-  <main>
-    <section class="page-hero">
-      <div class="wrap">
-        <p class="eyebrow">Enquire</p>
-        <h1>Tell me about your wedding</h1>
-        <p>Bookings are open now. I take only four weddings a month. Share a few details and Sunny will reply personally within 48 hours.</p>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <button class="menu-close" type="button"><span class="x"></span>Close</button>
+    <nav class="menu-nav" aria-label="Main">
+      <ul class="menu-links">
+          <li><a href="index.html" data-img="images/thumbs/DSC00253-cine.jpg" style="--i:0"><small>01</small><span>Home</span></a></li>
+          <li><a href="portfolio.html" data-img="images/thumbs/DSC00643-cine.jpg" style="--i:1"><small>02</small><span>Portfolio</span></a></li>
+          <li><a href="experience.html" data-img="images/thumbs/DSC00721-cine.jpg" style="--i:2"><small>03</small><span>Experience</span></a></li>
+          <li><a href="about.html" data-img="images/thumbs/DSC00619-cine.jpg" style="--i:3"><small>04</small><span>About</span></a></li>
+          <li><a href="journal.html" data-img="images/thumbs/DSC1376-cine.jpg" style="--i:4"><small>05</small><span>Journal</span></a></li>
+          <li><a href="planners.html" data-img="images/thumbs/DSC07760-cine.jpg" style="--i:5"><small>06</small><span>For planners</span></a></li>
+          <li><a href="enquire.html" data-img="images/thumbs/DSC03334.jpg" style="--i:6" aria-current="page"><small>07</small><span>Enquire</span></a></li>
+      </ul>
+      <div class="menu-meta">
+        <a href="mailto:info@lunaticstudio.ca">info@lunaticstudio.ca</a>
+        <a href="https://www.instagram.com/lunaticstudio_/" target="_blank" rel="noopener">Instagram @lunaticstudio_</a>
+      </div>
+    </nav>
+    <div class="menu-aside" aria-hidden="true"><div class="menu-preview"><img src="images/thumbs/DSC03334.jpg" alt=""></div></div>
+  </div>
+
+  <main id="main">
+    <section class="split static">
+      <div class="split-stage">
+        <div class="split-col a"><div class="split-track">
+          <div class="split-tile"><img src="images/thumbs/DSC03334.jpg" srcset="images/thumbs/DSC03334.jpg 666w, images/DSC03334.jpg 1706w" sizes="50vw" width="1706" height="2560" alt="" fetchpriority="high"></div>
+        </div></div>
+        <div class="split-col b"><div class="split-track">
+          <div class="split-tile"><img src="images/thumbs/_DSC7494.jpg" srcset="images/thumbs/_DSC7494.jpg 666w, images/_DSC7494.jpg 1706w" sizes="50vw" width="1706" height="2560" alt="" fetchpriority="high"></div>
+        </div></div>
+        <div class="split-shade"></div>
+        <div class="split-title"><div class="title-depth">
+          <h1><span class="w w1"><span class="wi">Check</span></span> <span class="w w2"><span class="wi">your date</span></span></h1>
+          <p class="split-sub">Bookings are open &middot; Only four weddings a month</p>
+        </div></div>
       </div>
     </section>
-    <section style="padding-top:0">
-      <div class="wrap narrow">
-        <form class="form" id="enquiry-form" novalidate>
-          <div><label for="f-name">Your names</label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div><label for="f-date">Wedding date</label><input id="f-date" name="wedding_date" type="date"></div>
-          <div class="full"><label for="f-venue">Location / venue</label><input id="f-venue" name="venue"></div>
-          <div><label for="f-guests">Guest count</label>
-            <select id="f-guests" name="guests"><option value="">Select</option><option>Under 100</option><option>100 to 200</option><option>200 to 350</option><option>350+</option></select></div>
-          <div><label for="f-budget">Photography budget</label>
-            <select id="f-budget" name="budget"><option value="">Select</option><option>$10,000 to $15,000</option><option>$15,000 to $25,000</option><option>$25,000+</option></select></div>
-          <div class="full"><label for="f-source">How did you hear about us?</label>
-            <select id="f-source" name="source"><option value="">Select</option><option>Instagram</option><option>Google</option><option>Planner or venue</option><option>A friend or past couple</option><option>Other</option></select></div>
-          <div class="full"><label for="f-msg">Tell me about your day</label><textarea id="f-msg" name="message"></textarea></div>
-          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="full"><button class="btn" type="submit">Send enquiry</button>
-            <p class="form-status" id="form-status" role="status"></p></div>
-        </form>
-        <p style="margin-top:40px;color:var(--muted)">Prefer email? Write to <a href="mailto:info@lunaticstudio.ca">info@lunaticstudio.ca</a>, or follow <a href="https://www.instagram.com/lunaticstudio_/" target="_blank" rel="noopener">@lunaticstudio_</a> on Instagram.</p>
+
+    <section class="sec">
+      <div class="wrap enquire-grid">
+        <aside class="enquire-aside" data-reveal="side">
+          <div class="tilt" data-tilt="6"><div class="frame "><img src="images/thumbs/DSC02536.jpg" srcset="images/thumbs/DSC02536.jpg 666w, images/DSC02536.jpg 1706w" sizes="(max-width: 960px) 92vw, 38vw" width="1706" height="2560" alt="A couple in traditional wedding attire in a garden" loading="lazy" decoding="async"></div></div>
+          <p style="margin-top:28px" class="muted">Prefer email? Write to <a href="mailto:info@lunaticstudio.ca">info@lunaticstudio.ca</a>, or follow <a href="https://www.instagram.com/lunaticstudio_/" target="_blank" rel="noopener">@lunaticstudio_</a> on Instagram.</p>
+        </aside>
+        <div data-reveal style="--d:.1s">
+          <p class="eyebrow">Enquire</p>
+          <h2>Tell me about <em>your wedding</em></h2>
+          <p class="muted" style="margin-bottom:46px">Share a few details and Sunny will reply personally within 48 hours.</p>
+          <form class="form" id="enquiry-form" novalidate>
+            <div><label for="f-name">Your names</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div><label for="f-date">Wedding date</label><input id="f-date" name="wedding_date" type="date"></div>
+            <div class="full"><label for="f-venue">Location / venue</label><input id="f-venue" name="venue"></div>
+            <div><label for="f-guests">Guest count</label>
+              <select id="f-guests" name="guests"><option value="">Select</option><option>Under 100</option><option>100 to 200</option><option>200 to 350</option><option>350+</option></select></div>
+            <div><label for="f-budget">Photography budget</label>
+              <select id="f-budget" name="budget"><option value="">Select</option><option>$10,000 to $15,000</option><option>$15,000 to $25,000</option><option>$25,000+</option></select></div>
+            <div class="full"><label for="f-source">How did you hear about us?</label>
+              <select id="f-source" name="source"><option value="">Select</option><option>Instagram</option><option>Google</option><option>Planner or venue</option><option>A friend or past couple</option><option>Other</option></select></div>
+            <div class="full"><label for="f-msg">Tell me about your day</label><textarea id="f-msg" name="message"></textarea></div>
+            <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="full"><button class="btn" type="submit">Send enquiry <span class="arr">&rarr;</span></button>
+              <p class="form-status" id="form-status" role="status"></p></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
+      <a class="foot-brand" href="index.html" aria-label="Sunny Dhiman Editions, home"><span class="brand-name">SUNNY DHIMAN</span><span class="brand-sub">EDITIONS</span></a>
+      <div class="foot-grid">
         <div>
-          <span class="brand-name">SUNNY DHIMAN</span><span class="brand-sub">EDITIONS</span>
-          <p style="margin-top:22px">Fine-art luxury wedding photography.<br>Ontario, Canada. Available worldwide.</p>
-          <p class="areas">Serving Toronto, Oakville, Vaughan, Richmond Hill, King, Markham, Caledon and Brampton, and worldwide.</p>
+          <h4>The studio</h4>
+          <p>Fine-art luxury wedding photography.<br>Ontario, Canada. Available worldwide.</p>
+          <p class="areas">Serving Toronto, Oakville, Vaughan, Richmond Hill, King, Markham, Caledon and Brampton, and destinations worldwide.</p>
         </div>
-        <div class="footer-links">
-          <a href="portfolio.html">Portfolio</a>
-          <a href="experience.html">Experience</a>
-          <a href="about.html">About</a>
-          <a href="journal.html">Journal</a>
-          <a href="planners.html">For Planners</a>
-          <a href="enquire.html">Enquire</a>
+        <div>
+          <h4>Explore</h4>
+          <div class="foot-links">
+            <a href="portfolio.html">Portfolio</a>
+            <a href="experience.html">Experience</a>
+            <a href="about.html">About</a>
+            <a href="journal.html">Journal</a>
+            <a href="planners.html">For planners</a>
+            <a href="enquire.html">Enquire</a>
+          </div>
         </div>
-        <div class="footer-links">
-          <a href="mailto:info@lunaticstudio.ca">info@lunaticstudio.ca</a>
-          <a href="https://www.instagram.com/lunaticstudio_/" target="_blank" rel="noopener">Instagram @lunaticstudio_</a>
+        <div>
+          <h4>Say hello</h4>
+          <div class="foot-links">
+            <a href="mailto:info@lunaticstudio.ca">info@lunaticstudio.ca</a>
+            <a href="https://www.instagram.com/lunaticstudio_/" target="_blank" rel="noopener">Instagram @lunaticstudio_</a>
+            <a href="enquire.html">Check your date</a>
+          </div>
         </div>
       </div>
-      <p class="copy">&copy; <span id="year"></span> Sunny Dhiman Editions. All photographs by Sunny Dhiman.</p>
+      <div class="copy"><span>&copy; <span id="year">2026</span> Sunny Dhiman Editions. All photographs by Sunny Dhiman.</span><a href="#top">Back to top &uarr;</a></div>
     </div>
   </footer>
-  <div class="lightbox" id="lightbox"><img alt=""></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo viewer" aria-hidden="true">
+    <img alt="">
+    <button class="lb-btn lb-close" type="button">Close</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&larr;</button>
+    <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rarr;</button>
+    <p class="lb-count"></p>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
