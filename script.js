@@ -16,10 +16,10 @@ function watchReveal(el, delay) {
   if (delay) el.style.transitionDelay = delay + "ms";
   if (io) io.observe(el); else el.classList.add("in");
 }
-document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap").forEach((el) => watchReveal(el));
+document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap, .offer-row").forEach((el) => watchReveal(el));
 
 // Staggered children: photo grids, cards, stats, badges, lists
-document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks, .wall").forEach((group) => {
+document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks, .wall, .bleed-grid").forEach((group) => {
   const fadeOnly = group.classList.contains("mosaic");
   Array.from(group.children).forEach((child, i) => {
     if (fadeOnly) child.classList.add("fade-only");
@@ -90,7 +90,7 @@ if (heroVideo) {
 }
 
 // Gentle parallax on wide photos — the image drifts inside its frame as you scroll
-const pxEls = document.querySelectorAll(".page-photo");
+const pxEls = document.querySelectorAll(".page-photo, .bleed-wide");
 if (pxEls.length && !reduceMotion) {
   let ticking = false;
   const drift = () => {
@@ -215,7 +215,7 @@ if (pinSecs.length) {
 }
 
 // Selected-work parallax drift (homepage)
-const wallFigs = document.querySelectorAll(".wall-big figure");
+const wallFigs = document.querySelectorAll(".wall-big figure, .bleed-grid figure");
 if (wallFigs.length) {
   let wTick = false;
   const wallUpdate = () => {
