@@ -23,12 +23,16 @@ document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .r
   const fadeOnly = group.classList.contains("mosaic");
   Array.from(group.children).forEach((child, i) => {
     if (fadeOnly) child.classList.add("fade-only");
+    if (child.tagName === "IMG" || child.querySelector("img")) child.classList.add("img-reveal");
     watchReveal(child, Math.min(i, 7) * 90);
   });
 });
 
 // Hero entrance
-window.addEventListener("load", () => document.body.classList.add("hero-in"));
+const heroIn = () => document.body.classList.add("hero-in");
+if (document.readyState !== "loading") heroIn();
+else document.addEventListener("DOMContentLoaded", heroIn);
+setTimeout(heroIn, 1200);
 
 // Header state + gold scroll progress
 const header = document.querySelector(".site-header");
