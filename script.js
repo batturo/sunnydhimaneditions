@@ -210,3 +210,23 @@ if (pinSec) {
   window.addEventListener("resize", pinUpdate);
   pinUpdate();
 }
+
+// Selected-work parallax drift (homepage)
+const wallFigs = document.querySelectorAll(".wall-big figure");
+if (wallFigs.length) {
+  let wTick = false;
+  const wallUpdate = () => {
+    wTick = false;
+    const vh = window.innerHeight;
+    wallFigs.forEach((f) => {
+      const r = f.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const p = (r.top + r.height / 2 - vh / 2) / vh;
+      const img = f.querySelector("img");
+      if (img) img.style.transform = "translateY(" + (p * -30) + "px) scale(1.16)";
+    });
+  };
+  window.addEventListener("scroll", () => { if (!wTick) { wTick = true; requestAnimationFrame(wallUpdate); } }, { passive: true });
+  window.addEventListener("resize", wallUpdate);
+  wallUpdate();
+}
