@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geo.region" content="CA-ON">
+  <meta name="geo.placename" content="Brampton, Ontario">
   <meta name="theme-color" content="#12100d">
   <title>Sunny Dhiman Editions | Luxury Wedding Photographer in Toronto, Ontario & Worldwide</title>
   <meta name="description" content="Fine-art luxury wedding photography by Sunny Dhiman. Unposed, timeless photographs. Ontario, Canada and worldwide. Collections from $10,000 CAD.">
@@ -11,28 +13,61 @@
   <meta property="og:description" content="Fine-art luxury wedding photography by Sunny Dhiman. Unposed, timeless photographs. Ontario, Canada and worldwide. Collections from $10,000 CAD.">
   <meta property="og:image" content="https://www.sunnydhimaneditions.com/images/DSC00253-cine.jpg">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sunnydhimaneditions.com/">
+  <meta property="og:site_name" content="Sunny Dhiman Editions">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sunny Dhiman Editions | Luxury Wedding Photographer in Toronto, Ontario & Worldwide">
+  <meta name="twitter:description" content="Fine-art luxury wedding photography by Sunny Dhiman. Unposed, timeless photographs. Ontario, Canada and worldwide. Collections from $10,000 CAD.">
+  <meta name="twitter:image" content="https://www.sunnydhimaneditions.com/images/DSC00253-cine.jpg">
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
   <link rel="preload" as="video" href="images/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
   <link rel="preload" as="video" href="images/hero.mp4" type="video/mp4" media="(min-width: 768px)">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Sunny Dhiman Editions",
-    "description": "Fine-art luxury wedding photography by Sunny Dhiman. Ontario, Canada and worldwide.",
-    "url": "https://www.sunnydhimaneditions.com/",
-    "telephone": "+1-365-293-1123",
-    "email": "info@sunnydhimaneditions.com",
-    "priceRange": "$$$$",
-    "image": "https://www.sunnydhimaneditions.com/images/DSC00253-cine.jpg",
-    "founder": { "@type": "Person", "name": "Sunny Dhiman", "jobTitle": "Wedding Photographer" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Brampton", "addressRegion": "ON", "addressCountry": "CA" },
-    "areaServed": ["Ontario", "Canada", "Worldwide"],
-    "sameAs": ["https://www.instagram.com/sunnydhimaneditions"]
+    "@graph": [
+      {
+        "@type": "Photographer",
+        "@id": "https://www.sunnydhimaneditions.com/#business",
+        "name": "Sunny Dhiman Editions",
+        "url": "https://www.sunnydhimaneditions.com/",
+        "image": "https://www.sunnydhimaneditions.com/images/DSC00253-cine.jpg",
+        "description": "Fine-art luxury wedding photography by Sunny Dhiman. Ontario, Canada and worldwide.",
+        "priceRange": "$10,000 CAD+",
+        "telephone": "+1-365-293-1123",
+        "email": "info@sunnydhimaneditions.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Brampton", "addressRegion": "ON", "addressCountry": "CA" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 43.6834, "longitude": -79.7593 },
+        "areaServed": ["Toronto", "Greater Toronto Area", "Brampton", "Mississauga", "Vaughan", "Oakville", "Caledon", "Muskoka", "Lake Como", "Amalfi Coast", "Worldwide"],
+        "sameAs": ["https://www.instagram.com/sunnydhimaneditions"],
+        "founder": { "@id": "https://www.sunnydhimaneditions.com/#sunny" },
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Luxury Wedding Photography", "description": "Full-day editorial wedding photography, collections from $10,000 CAD for 10 hours." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Couple & Engagement Shoots", "description": "Feelings-first couple and engagement photography in Toronto, the GTA and worldwide." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Wedding Films", "description": "Cinematic wedding films alongside photography." } }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.sunnydhimaneditions.com/#sunny",
+        "name": "Sunny Dhiman",
+        "alternateName": "Sandeep Dhiman",
+        "jobTitle": "Wedding Photographer",
+        "worksFor": { "@id": "https://www.sunnydhimaneditions.com/#business" }
+      },
+      {
+        "@type": "WebSite",
+        "url": "https://www.sunnydhimaneditions.com/",
+        "name": "Sunny Dhiman Editions",
+        "publisher": { "@id": "https://www.sunnydhimaneditions.com/#business" }
+      }
+    ]
   }
   </script>
 </head>
@@ -124,16 +159,16 @@
         <div class="wall">
           <figure><img src="images/couple-red-1.jpg" alt="Couple in a red gown against carved stone" loading="lazy"></figure>
         <figure><img src="images/couple-red-2.jpg" alt="Couple beneath a red maple tree" loading="lazy"></figure>
-        <img src="images/DSC00253-cine.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/DSC00643-cine.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/DSC09382.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/DSC00178.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/DSC02505.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/SAM07042.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/DSC03366.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/HAP06125.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/DSC07760-cine.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
-          <img src="images/_DSC7245.jpg" alt="Wedding photograph by Sunny Dhiman" loading="lazy" decoding="async">
+        <img src="images/DSC00253-cine.jpg" alt="Bride in soft window light, Toronto wedding photography" loading="lazy" decoding="async">
+          <img src="images/DSC00643-cine.jpg" alt="Editorial wedding portrait by Sunny Dhiman" loading="lazy" decoding="async">
+          <img src="images/DSC09382.jpg" alt="Bride and groom, luxury wedding in Ontario" loading="lazy" decoding="async">
+          <img src="images/DSC00178.jpg" alt="Candid wedding moment, unposed and real" loading="lazy" decoding="async">
+          <img src="images/DSC02505.jpg" alt="Fine-art wedding photograph, GTA" loading="lazy" decoding="async">
+          <img src="images/SAM07042.jpg" alt="Wedding day portrait in natural light" loading="lazy" decoding="async">
+          <img src="images/DSC03366.jpg" alt="Bride laughing on her wedding day" loading="lazy" decoding="async">
+          <img src="images/HAP06125.jpg" alt="Destination wedding photography by Sunny Dhiman" loading="lazy" decoding="async">
+          <img src="images/DSC07760-cine.jpg" alt="Elegant wedding portrait, editorial style" loading="lazy" decoding="async">
+          <img src="images/_DSC7245.jpg" alt="Couple portrait in golden light" loading="lazy" decoding="async">
         </div>
         <div class="actions center" style="justify-content:center"><a class="btn ghost" href="portfolio.html">View the full portfolio</a></div>
       </div>
