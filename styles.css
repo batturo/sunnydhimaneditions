@@ -413,3 +413,22 @@ html, body { overflow-x: clip; }
   .offer-row img { height: 44vh; order: 0 !important; }
   .offer-row .offer-text { padding: 30px 24px 38px; }
 }
+
+/* Phone: photos show in full, stacked — nothing squeezed, nothing cropped away */
+@media (max-width: 700px) {
+  .trio { grid-template-columns: 1fr; gap: 36px; }
+  .trio figure { margin-top: 0 !important; }
+  .trio img { height: auto; }
+  .trio figcaption { font-size: .78rem; }
+  .mosaic, .bleed-grid { grid-template-columns: 1fr; }
+  .mosaic figure, .bleed-grid figure { height: auto; }
+  .bleed-grid figure.span2 { height: auto; }
+  .mosaic figure img, .bleed-grid figure img { height: auto; }
+  .mosaic figure.reveal, .bleed-grid figure.reveal { transform: translateY(18px); }
+  .mosaic figure.reveal.in, .bleed-grid figure.reveal.in { transform: none; }
+  .offer-row img { height: auto; }
+  .bleed-wide { height: auto; }
+  .collage > img { height: auto; }
+  .collage .over { height: auto; }
+  .split > img { height: auto; }
+}

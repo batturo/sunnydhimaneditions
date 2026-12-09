@@ -81,10 +81,6 @@ document.querySelectorAll(".stat b").forEach((el) => { if (statIO) statIO.observ
 // Hero film: phones get the light cut (0.6 MB), desktops the full one
 const heroVideo = document.querySelector(".hero video");
 if (heroVideo) {
-  const smallScreen = window.matchMedia("(max-width: 767px)").matches;
-  const saveData = !!(navigator.connection && navigator.connection.saveData);
-  heroVideo.src = (smallScreen || saveData) ? heroVideo.dataset.srcMobile : heroVideo.dataset.srcDesktop;
-  heroVideo.load();
   if (reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
   else { const p = heroVideo.play(); if (p) p.catch(() => {}); }
 }
