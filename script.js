@@ -115,7 +115,7 @@ if (hero) {
   band.className = "marquee";
   band.setAttribute("aria-hidden", "true");
   band.innerHTML = '<div class="marquee-track">' + seq + seq + "</div>";
-  hero.insertAdjacentElement("afterend", band);
+  (document.getElementById("pinScroll") || hero).insertAdjacentElement("afterend", band);
 }
 
 // Back to top
@@ -188,4 +188,25 @@ if (form) {
       status.textContent = `Something went wrong. Please email ${EMAIL} directly.`;
     }
   });
+}
+
+// Pinned two-column photo scroll (homepage, under the film)
+const pinSec = document.getElementById("pinScroll");
+if (pinSec) {
+  const colA = document.getElementById("pinColA");
+  const colB = document.getElementById("pinColB");
+  let pinTicking = false;
+  const pinUpdate = () => {
+    pinTicking = false;
+    const total = pinSec.offsetHeight - window.innerHeight;
+    const p = Math.min(1, Math.max(0, -pinSec.getBoundingClientRect().top / total));
+    const vh = window.innerHeight;
+    const travelA = Math.max(0, colA.scrollHeight - vh);
+    const travelB = Math.max(0, colB.scrollHeight - vh);
+    colA.style.transform = "translateY(" + (-p * travelA) + "px)";
+    colB.style.transform = "translateY(" + (-(vh * 0.22) - p * Math.max(0, travelB - vh * 0.22)) + "px)";
+  };
+  window.addEventListener("scroll", () => { if (!pinTicking) { pinTicking = true; requestAnimationFrame(pinUpdate); } }, { passive: true });
+  window.addEventListener("resize", pinUpdate);
+  pinUpdate();
 }
