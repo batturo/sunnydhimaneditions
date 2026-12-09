@@ -68,14 +68,14 @@ const statIO = ("IntersectionObserver" in window && !reduceMotion) ? new Interse
     const el = e.target, m = el.textContent.trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
     if (!m) return;
     const target = parseFloat(m[1]), suffix = m[2], decimals = (m[1].split(".")[1] || "").length;
-    const t0 = performance.now(), dur = 1500;
+    const t0 = performance.now(), dur = 1900;
     (function tick(t) {
       const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
       el.textContent = (target * ease).toFixed(decimals) + suffix;
       if (p < 1) requestAnimationFrame(tick);
     })(t0);
   });
-}, { threshold: 0.4 }) : null;
+}, { threshold: 0.25 }) : null;
 document.querySelectorAll(".stat b").forEach((el) => { if (statIO) statIO.observe(el); });
 
 // Hero film: phones get the light cut (0.6 MB), desktops the full one
