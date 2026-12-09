@@ -35,4 +35,13 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://www.sunnydhimaneditions.com/sitemap.xml
