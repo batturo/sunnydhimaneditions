@@ -29,13 +29,13 @@ document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .r
 });
 
 // Hero entrance
-// Splash: the name holds for a full four seconds, then fades into the film
+// Splash: the name holds for two seconds, then fades into the film
 const splashEl = document.getElementById("splash");
 if (splashEl) {
   setTimeout(() => {
     splashEl.classList.add("done");
     setTimeout(() => splashEl.remove(), 700);
-  }, 4000);
+  }, 2000);
 }
 
 const heroIn = () => document.body.classList.add("hero-in");
