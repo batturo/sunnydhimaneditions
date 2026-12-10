@@ -12,6 +12,9 @@
 }
 .reveal.in { transform: none; }
 .reveal.fade-only { transform: none; }
+/* Blocks taller than the screen rise flat (depth.js marks them) */
+.reveal.d-flat { transform: translateY(28px); }
+.reveal.d-flat.in, .reveal.d-flat.fade-only { transform: none; }
 
 /* Pinned photo streams: frames fold toward you as they pass the centre */
 .pin-stage { perspective: 1400px; }
@@ -67,9 +70,16 @@
 .cta-band.d-fold { background: #14110d; perspective: 1700px; }
 .cta-band.d-fold > img { opacity: 0; }
 .d-leaves { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; transform-style: preserve-3d; }
-.d-leaf { position: relative; background-size: 200% 100%; will-change: transform; backface-visibility: hidden; }
-.d-leaf.l { background-position: 0 50%; transform-origin: 100% 50%; }
-.d-leaf.r { background-position: 100% 50%; transform-origin: 0 50%; }
+.d-leaf { position: relative; overflow: hidden; will-change: transform; backface-visibility: hidden; }
+.d-leaf.l { transform-origin: 100% 50%; }
+.d-leaf.r { transform-origin: 0 50%; }
+/* Each half shows its side of one band-sized photo, cropped like the original, never stretched */
+.cta-band .d-leaf img {
+  position: absolute; top: 0; right: auto; bottom: auto; width: 200%; max-width: none; height: 100%;
+  object-fit: cover; object-position: 50% 50%; transform: none;
+}
+.cta-band .d-leaf.l img { left: 0; }
+.cta-band .d-leaf.r img { left: -100%; }
 .d-leaf::after { content: ""; position: absolute; inset: 0; background: #0e0b08; opacity: var(--shade, 0); }
 .cta-band.d-fold { padding: 140px 0; }
 

@@ -14,6 +14,22 @@
   addEventListener("scroll", ask, { passive: true });
   addEventListener("resize", ask);
 
+  /* ---------- Tall blocks rise flat ----------
+     The reveal tilts each block back in 3D. On a block taller than the screen
+     (a whole photo gallery) the tilt swings its far end toward the viewer and
+     blows it up, so it never counts as on screen and never appears. Tall blocks
+     get a flat rise instead, and appear as soon as their top edge comes into view. */
+  const tallIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); tallIO.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const flagTall = (el) => {
+    if (el.classList.contains("d-flat") || el.offsetHeight <= innerHeight * 0.9) return;
+    el.classList.add("d-flat");
+    if (!el.classList.contains("in")) tallIO.observe(el);
+  };
+  const sizeWatch = new ResizeObserver((entries) => entries.forEach((e) => flagTall(e.target)));
+  $$(".reveal").forEach((el) => { flagTall(el); sizeWatch.observe(el); });
+
   /* ---------- Pinned photo streams fold through the centre ---------- */
   $$(".pin-scroll").forEach((sec) => {
     const imgs = $$(".pin-col img", sec);
@@ -86,8 +102,10 @@
     const leaves = document.createElement("div");
     leaves.className = "d-leaves";
     leaves.setAttribute("aria-hidden", "true");
-    leaves.innerHTML = '<div class="d-leaf l"></div><div class="d-leaf r"></div>';
-    $$(".d-leaf", leaves).forEach((l) => { l.style.backgroundImage = `url("${url}")`; });
+    // Each half holds the whole photo at band size (cropped to fit, never stretched)
+    // and shows only its own side, so the two halves meet as one picture.
+    leaves.innerHTML = '<div class="d-leaf l"><img alt="" decoding="async"></div><div class="d-leaf r"><img alt="" decoding="async"></div>';
+    $$(".d-leaf img", leaves).forEach((im) => { im.src = url; });
     src.insertAdjacentElement("afterend", leaves);
     band.classList.add("d-fold");
     const [l, rt] = $$(".d-leaf", leaves);
