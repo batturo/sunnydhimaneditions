@@ -425,7 +425,7 @@ html, body { overflow-x: clip; }
   .trio figcaption { font-size: .78rem; }
   .mosaic, .bleed-grid { grid-template-columns: 1fr; }
   .mosaic figure, .bleed-grid figure { height: auto; }
-  .bleed-grid figure.span2 { height: auto; }
+  .bleed-grid figure.span2 { height: auto; grid-column: 1 / -1; }
   .mosaic figure img, .bleed-grid figure img { height: auto; }
   .mosaic figure.reveal, .bleed-grid figure.reveal { transform: translateY(18px); }
   .mosaic figure.reveal.in, .bleed-grid figure.reveal.in { transform: none; }
