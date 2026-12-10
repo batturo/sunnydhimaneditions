@@ -1,0 +1,85 @@
+/* ————————————————————————————————————————
+   DEPTH LAYER — 3D motion on top of styles.css
+   Folding photo streams, a turning photo ring, tilt with glare,
+   reveal-from-depth and a book-fold call to action.
+   Remove this file and depth.js to return to the flat site.
+   ———————————————————————————————————————— */
+
+/* Reveal from depth: sections rise out of the page instead of sliding */
+.reveal {
+  transform: perspective(1200px) translate3d(0, 56px, -90px) rotateX(11deg);
+  transform-origin: 50% 0;
+}
+.reveal.in { transform: none; }
+.reveal.fade-only { transform: none; }
+
+/* Pinned photo streams: frames fold toward you as they pass the centre */
+.pin-stage { perspective: 1400px; }
+.pin-col { transform-style: preserve-3d; }
+.pin-col img { transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
+.pin-title { perspective: 1000px; }
+.pin-title h2 { transition: transform 1.2s cubic-bezier(.19,1,.22,1); transform-style: preserve-3d; }
+
+/* Hero copy leans toward the pointer */
+.hero .wrap { perspective: 1200px; }
+
+/* Tilt with glare */
+.d-tilt { position: relative; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.19,1,.22,1), opacity 1.15s cubic-bezier(.19,1,.22,1); will-change: transform; }
+.d-tilt.d-moving { transition: transform .22s ease-out, opacity 1.15s cubic-bezier(.19,1,.22,1); }
+.d-glare {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 253, 248, .42), rgba(255, 253, 248, 0) 55%);
+  mix-blend-mode: soft-light;
+}
+.d-tilt:hover .d-glare { opacity: 1; }
+.collage.d-tilt .over { transform: translateZ(70px); }
+.trio figure.d-tilt { overflow: visible; }
+.trio figure.d-tilt img { box-shadow: 0 22px 46px rgba(30, 26, 21, .16); }
+.tier.d-tilt, .card.d-tilt { box-shadow: 0 18px 40px rgba(30, 26, 21, .06); }
+.mosaic figure { margin: 0; }
+
+/* Ring gallery: signature photographs turning in 3D as you scroll */
+.ring-sec { height: 260vh; padding: 0; position: relative; background: var(--ink); }
+.ring-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.ring-head { position: absolute; top: clamp(70px, 11vh, 120px); left: 0; right: 0; z-index: 3; text-align: center; padding: 0 24px; }
+.ring-head .eyebrow { color: var(--accent-light); }
+.ring-head .eyebrow::after { margin-left: auto; margin-right: auto; }
+.ring-head h2 { color: #fdfaf3; margin: 0; font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.ring-head h2 em { color: var(--accent-light); }
+.ring-scene {
+  --cw: 230px; --ch: 310px;
+  position: relative; width: var(--cw); height: var(--ch); margin-top: 10vh;
+  perspective: 1500px; perspective-origin: 50% 30%; transform-style: preserve-3d;
+}
+.ring { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.ring-card { position: absolute; inset: 0; display: block; padding: 0; border: 0; background: #14110d; cursor: zoom-in; backface-visibility: hidden; }
+.ring-card img { width: 100%; height: 100%; object-fit: cover; display: block; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+.ring-card::after { content: ""; position: absolute; inset: 0; background: #0e0b08; opacity: var(--shade, 0); pointer-events: none; transition: opacity .2s; }
+.ring-foot { position: absolute; bottom: clamp(26px, 6vh, 60px); left: 0; right: 0; z-index: 3; text-align: center; }
+.ring-foot .text-link { color: var(--accent-light); border-color: var(--accent); }
+.ring-foot .text-link:hover { color: #fdfaf3; border-color: #fdfaf3; }
+@media (max-width: 767px) {
+  .ring-sec { height: 230vh; }
+  .ring-scene { --cw: 150px; --ch: 205px; margin-top: 6vh; }
+}
+
+/* Book-fold call to action: the photograph opens like an album spread */
+.cta-band.d-fold { background: #14110d; perspective: 1700px; }
+.cta-band.d-fold > img { opacity: 0; }
+.d-leaves { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; transform-style: preserve-3d; }
+.d-leaf { position: relative; background-size: 200% 100%; will-change: transform; backface-visibility: hidden; }
+.d-leaf.l { background-position: 0 50%; transform-origin: 100% 50%; }
+.d-leaf.r { background-position: 100% 50%; transform-origin: 0 50%; }
+.d-leaf::after { content: ""; position: absolute; inset: 0; background: #0e0b08; opacity: var(--shade, 0); }
+.cta-band.d-fold { padding: 140px 0; }
+
+/* Reduced motion: keep the layout, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; }
+  .ring-sec { height: auto; }
+  .ring-stage { position: relative; height: auto; flex-direction: column; padding: 110px 24px 90px; }
+  .ring-head, .ring-foot { position: static; }
+  .ring-scene { width: 100%; max-width: 1100px; height: auto; perspective: none; margin: 40px 0; }
+  .ring { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .ring-card { position: relative; aspect-ratio: 3 / 4; }
+}
